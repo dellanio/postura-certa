@@ -68,7 +68,7 @@ Voz: a do sistema, apenas se houver voz pt-BR instalada que funcione sem rede; s
 
 Um projeto descartável, fora deste repositório, compilou com Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, KSP 2.3.16, Compose BOM 2026.12.00, CameraX 1.7.0, Room 2.8.5, MediaPipe 1.5.0, Robolectric 4.18.1 e Roborazzi 1.82.0 (compileSdk 37.1, targetSdk 36, minSdk 30). Teste de JVM, captura de tela Compose, lint, debug e release passaram.
 
-- **Tamanho:** release arm64 de 33,6 MB, dos quais 9,4 MB são o modelo Full. O `litertlm-android` é dependência opcional e não entra no APK.
+- **Tamanho:** release arm64 de 33,6 MB num projeto de teste, com o R8 ligado e o modelo Full de 9,4 MB dentro. O projeto ainda compila sem R8 e fica maior; ligar o R8 é decisão da versão de distribuição. O `litertlm-android` é dependência opcional e não entra no APK.
 - **Permissões:** além de `INTERNET` e `ACCESS_NETWORK_STATE`, chegam por dependência `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE` e `FOREGROUND_SERVICE_DATA_SYNC`. Excluir `com.google.android.play:ai-delivery` e remover as duas de rede deixou só as de `FOREGROUND_SERVICE`, que também serão removidas. O teste automático compara o APK final com uma lista permitida (câmera), em vez de procurar nomes proibidos.
 - **Logger do MediaPipe:** sem `ACCESS_NETWORK_STATE`, agendar o envio gera `SecurityException` no Android 14+. A biblioteca captura a exceção e só registra um aviso. Falta confirmar no aparelho.
 - **Modelo:** baixado no build de `storage.googleapis.com`, com SHA-256 fixo (`5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1`), fora do Git.

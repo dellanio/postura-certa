@@ -33,6 +33,21 @@ class GeometryTest {
         assertNull(jointAngle(Point(2.0, 2.0), Point(1.0, 1.0), Point(1.0, 1.0)))
     }
 
+    @Test
+    fun `zero negativo conta como a mesma posicao`() {
+        assertNull(jointAngle(Point(-0.0, 5.0), Point(0.0, 5.0), Point(3.0, 9.0)))
+    }
+
+    @Test
+    fun `coordenada invalida nao tem angulo`() {
+        val invalid = listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)
+        for (value in invalid) {
+            assertNull(jointAngle(Point(value, 0.0), Point(0.0, 0.0), Point(1.0, 2.0)))
+            assertNull(jointAngle(Point(1.0, 0.0), Point(0.0, value), Point(1.0, 2.0)))
+            assertNull(jointAngle(Point(1.0, 0.0), Point(0.0, 0.0), Point(1.0, value)))
+        }
+    }
+
     private companion object {
         const val TOLERANCE = 1e-9
     }

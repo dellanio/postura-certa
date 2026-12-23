@@ -104,11 +104,15 @@ abstract class VerifyApkPermissions : DefaultTask() {
             commandLine(aapt2.get().asFile.path, "dump", "permissions", apk.path)
             standardOutput = output
         }
-        return PERMISSION.findAll(output.toString()).map { it.groupValues[1] }.toList()
+        val lines = output.toString().lines().filter { it.startsWith("uses-permission") }
+        val names = lines.mapNotNull { PERMISSION.find(it)?.groupValues?.get(1) }
+        // O AndroidX sempre declara a dele. Lista vazia ou linha sem nome é mudança no formato do aapt2, não APK limpo.
+        check(names.isNotEmpty() && names.size == lines.size) { "Não entendi a saída do aapt2:\n$output" }
+        return names
     }
 
     private companion object {
-        val PERMISSION = Regex("^uses-permission[^:]*: name='([^']+)'", RegexOption.MULTILINE)
+        val PERMISSION = Regex("^uses-permission[^:]*: name='([^']+)'")
     }
 }
 
@@ -129,6 +133,7 @@ androidComponents {
             }
             report = layout.buildDirectory.file("reports/permissions/${variant.name}.txt")
         }
-        tasks.named("check") { dependsOn(verify) }
+        val guarded = setOf("check", "assemble$suffix", "install$suffix")
+        tasks.matching { it.name in guarded }.configureEach { dependsOn(verify) }
     }
 }

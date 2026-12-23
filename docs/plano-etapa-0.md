@@ -33,7 +33,7 @@
 
 **Produz:** `data class Point(val x: Double, val y: Double)`, em pixels; `fun jointAngle(a: Point, vertex: Point, c: Point): Double?`, em graus de 0 a 180, nulo quando `a` ou `c` coincide com o vértice.
 
-- [ ] Montar o Gradle e escrever o teste:
+- [x] Montar o Gradle e escrever o teste:
 
 ```kotlin
 @Test fun `articulacao esticada mede 180 graus`() = assertEquals(180.0, jointAngle(Point(0.0, 0.0), Point(0.0, 10.0), Point(0.0, 20.0))!!, 1e-9)
@@ -43,10 +43,10 @@
 @Test fun `pontos coincidentes nao tem angulo`() = assertNull(jointAngle(Point(1.0, 1.0), Point(1.0, 1.0), Point(2.0, 2.0)))
 ```
 
-- [ ] `./gradlew :analysis:test`. Esperado: falha por `jointAngle` ausente.
-- [ ] Implementar com `atan2` do produto vetorial e do produto escalar, que não perde precisão perto de 0° e 180°.
-- [ ] `./gradlew :analysis:test`. Esperado: `BUILD SUCCESSFUL`, 5 testes.
-- [ ] Commit.
+- [x] `./gradlew :analysis:test`. Esperado: falha por `jointAngle` ausente.
+- [x] Implementar com `atan2` do produto vetorial e do produto escalar, que não perde precisão perto de 0° e 180°.
+- [x] `./gradlew :analysis:test`. Esperado: `BUILD SUCCESSFUL`, 5 testes.
+- [x] Commit.
 
 ### Tarefa 2: tela inicial e tema
 
@@ -56,12 +56,12 @@
 
 A tela lista os três exercícios e o que o app acompanha em cada um. Os itens ainda não são botões, porque a calibração chega na etapa 1, e a tela diz isso.
 
-- [ ] Testes: todo par texto/fundo dos dois temas com contraste de 4,5:1 ou mais; os três nomes ("Agachamento", "Flexão de braço", "Rosca direta") aparecem; com fonte em 200% e em paisagem, dá para rolar até "Rosca direta"; nenhum item é clicável.
-- [ ] `./gradlew :app:testDebugUnitTest`. Esperado: falha por `HomeScreen` e `LightColors` ausentes.
-- [ ] Implementar com as cores do DESIGN.md, Barlow SemiBold nos títulos e a fonte do sistema no corpo; tela de borda a borda com os recuos do sistema.
-- [ ] `./gradlew :app:testDebugUnitTest`. Esperado: passa.
-- [ ] `./gradlew :app:recordRoborazziDebug` para claro, escuro, fonte 200% e paisagem; abrir cada imagem e corrigir o que estiver errado.
-- [ ] Commit.
+- [x] Testes: todo par texto/fundo dos dois temas com contraste de 4,5:1 ou mais; os três nomes ("Agachamento", "Flexão de braço", "Rosca direta") aparecem; com fonte em 200% e em paisagem, dá para rolar até "Rosca direta"; nenhum item é clicável.
+- [x] `./gradlew :app:testDebugUnitTest`. Esperado: falha por `HomeScreen` e `LightColors` ausentes.
+- [x] Implementar com as cores do DESIGN.md, Barlow SemiBold nos títulos e a fonte do sistema no corpo; tela de borda a borda com os recuos do sistema.
+- [x] `./gradlew :app:testDebugUnitTest`. Esperado: passa.
+- [x] `./gradlew :app:recordRoborazziDebug` para claro, escuro, fonte 200% e paisagem; abrir cada imagem e corrigir o que estiver errado.
+- [x] Commit.
 
 ### Tarefa 3: offline imposto no APK
 
@@ -69,17 +69,17 @@ A tela lista os três exercícios e o que o app acompanha em cada um. Os itens a
 
 **Produz:** tarefas `verifyDebugPermissions` e `verifyReleasePermissions`, ligadas ao `check`, que rodam `aapt2 dump permissions` no APK e falham listando cada permissão fora da lista aceita.
 
-- [ ] Adicionar `tasks-vision` 1.5.0 e a verificação, sem tocar no manifesto.
-- [ ] `./gradlew :app:verifyDebugPermissions`. Esperado: falha listando `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE` e `FOREGROUND_SERVICE_DATA_SYNC`.
-- [ ] Excluir `com.google.android.play:ai-delivery`; remover no manifesto as permissões restantes com `tools:node="remove"`; desligar backup e transferência entre aparelhos.
-- [ ] `./gradlew :app:verifyDebugPermissions :app:verifyReleasePermissions`. Esperado: passa.
-- [ ] Commit.
+- [x] Adicionar `tasks-vision` 1.5.0 e a verificação, sem tocar no manifesto.
+- [x] `./gradlew :app:verifyDebugPermissions`. Esperado: falha listando `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE` e `FOREGROUND_SERVICE_DATA_SYNC`.
+- [x] Excluir `com.google.android.play:ai-delivery`; remover no manifesto as permissões restantes com `tools:node="remove"`; desligar backup e transferência entre aparelhos.
+- [x] `./gradlew :app:verifyDebugPermissions :app:verifyReleasePermissions`. Esperado: passa.
+- [x] Commit.
 
 ### Tarefa 4: CI e README
 
 **Arquivos:** criar `.github/workflows/ci.yml`; modificar `README.md`.
 
-- [ ] Workflow em pull request e em push na `main`, só leitura no repositório, ações fixadas por SHA, JDK 21: `./gradlew check verifyRoborazziDebug assembleDebug`. Em falha, publicar relatórios e diferenças de imagem.
-- [ ] README: o que é, estado, como compilar e instalar no Windows e no Linux, como testar, privacidade, limitações conhecidas.
-- [ ] `./gradlew check verifyRoborazziDebug assembleDebug` a partir de um clone limpo. Esperado: passa.
-- [ ] Commit, push, PR e CI verde no GitHub.
+- [x] Workflow em pull request e em push na `main`, só leitura no repositório, ações fixadas por SHA, JDK 21: `./gradlew check verifyRoborazziDebug assembleDebug`. Em falha, publicar relatórios e diferenças de imagem.
+- [x] README: o que é, estado, como compilar e instalar no Windows e no Linux, como testar, privacidade, limitações conhecidas.
+- [x] `./gradlew check verifyRoborazziDebug assembleDebug` a partir de um clone limpo. Esperado: passa.
+- [x] Commit, push, PR e CI verde no GitHub.

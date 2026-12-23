@@ -28,11 +28,11 @@ Estratégia comprometida: o azul ocupa campos inteiros nas telas fora do treino.
 
 ### Primary
 - **Azul de giz** (#2A46C8): campos da tela inicial, botão principal, linha de prumo no claro. Branco sobre ele: 7,5:1.
-- **Giz claro** (#A9B8FF): o mesmo papel no tema escuro. Sobre o fundo escuro: 9,5:1.
+- **Giz claro** (#A9B8FF): botão principal e linha de prumo no tema escuro. Sobre o fundo escuro: 9,5:1. O campo da tela inicial, no escuro, é Noite alta.
 
 ### Neutral
 - **Parede** (#F2F5FC) e **Tinta** (#121A3A): fundo e texto do tema claro, 15,6:1.
-- **Noite** (#0D1330) e **Noite alta** (#1A2350): fundo e superfície do tema escuro; faixa do contador no treino.
+- **Noite** (#0D1330) e **Noite alta** (#1A2350): fundo do tema escuro e campos de destaque sobre ele; faixa do contador no treino.
 - **Sem leitura** (#C6CFE8): articulação com confiança baixa, sempre em contorno tracejado.
 
 ### Semantic

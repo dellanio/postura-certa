@@ -76,7 +76,7 @@ class HomeScreenTest {
     }
 
     /** `hasVisualOverflow` não serve aqui: compara com a largura máxima e acusa todo texto mais curto que a tela. */
-    private fun TextLayoutResult.isClipped() = (0 until lineCount).any { line ->
+    private fun TextLayoutResult.isClipped() = multiParagraph.didExceedMaxLines || (0 until lineCount).any { line ->
         isLineEllipsized(line) || getLineBottom(line) > size.height + 1 || getLineRight(line) > size.width + 1
     }
 }
