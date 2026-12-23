@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Postura Certa</string>
+    <string name="home_summary">Apoie o celular, fique de lado e ouça o aviso na hora do erro.</string>
+    <string name="home_status">Versão em construção: ainda sem câmera e sem contagem.</string>
+    <string name="home_exercises">O que o app vai acompanhar</string>
+    <string name="exercise_squat">Agachamento</string>
+    <string name="exercise_squat_tracks">Profundidade e inclinação do tronco</string>
+    <string name="exercise_push_up">Flexão de braço</string>
+    <string name="exercise_push_up_tracks">Quadril na linha do corpo e amplitude</string>
+    <string name="exercise_biceps_curl">Rosca direta</string>
+    <string name="exercise_biceps_curl_tracks">Com halter: cotovelo no lugar, balanço do tronco e amplitude</string>
+</resources>

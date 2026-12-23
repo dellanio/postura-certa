@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um prumo: linha, engate e peso com ponta. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.5,25h3v24h-3z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M49,48h10v5h-10z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,55h24v9l-12,19l-12,-19z" />
+</vector>

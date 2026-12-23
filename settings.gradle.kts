@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "postura-certa"
 include(":analysis")
+include(":app")
