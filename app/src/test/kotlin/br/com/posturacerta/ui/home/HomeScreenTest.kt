@@ -14,6 +14,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import br.com.posturacerta.ui.theme.PosturaTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,15 +66,13 @@ class HomeScreenTest {
     }
 
     private fun assertNoClippedText() {
-        val clipped = compose
-            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
-            .fetchSemanticsNodes()
-            .flatMap { node ->
-                mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }
-            }
-            .filter { it.isClipped() }
-            .map { it.layoutInput.text.text }
-        assertEquals(emptyList<String>(), clipped)
+        val hasLayout = SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+        val layouts = mutableListOf<TextLayoutResult>()
+        for (node in compose.onAllNodes(hasLayout, useUnmergedTree = true).fetchSemanticsNodes()) {
+            assertTrue(node.config[SemanticsActions.GetTextLayoutResult].action!!(layouts))
+        }
+        assertTrue("Nenhum texto medido", layouts.isNotEmpty())
+        assertEquals(emptyList<String>(), layouts.filter { it.isClipped() }.map { it.layoutInput.text.text })
     }
 
     /** `hasVisualOverflow` não serve aqui: compara com a largura máxima e acusa todo texto mais curto que a tela. */
