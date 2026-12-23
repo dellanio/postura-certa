@@ -3,7 +3,7 @@ name: Postura Certa
 description: Linha de prumo para o corpo, com aviso na hora do erro
 ---
 
-<!-- SEED: direção proposta antes da implementação e pendente de aprovação; rodar /impeccable document de novo quando houver código, para registrar os tokens e componentes reais. -->
+<!-- SEED: direção aprovada antes da implementação; rodar /impeccable document de novo quando houver código, para registrar os tokens e componentes reais. -->
 
 # Design System: Postura Certa
 

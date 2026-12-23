@@ -1,6 +1,6 @@
 # Design do MVP
 
-Estado: **aguardando aprovação**. Produto em [PRODUCT.md](../PRODUCT.md), direção visual em [DESIGN.md](../DESIGN.md). As faixas de ângulo são ponto de partida, ainda sem calibração com movimento real.
+Estado: **aprovado em 23/12/2026**. Produto em [PRODUCT.md](../PRODUCT.md), direção visual em [DESIGN.md](../DESIGN.md). As faixas de ângulo são ponto de partida, ainda sem calibração com movimento real.
 
 ## Abordagem
 
