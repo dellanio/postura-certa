@@ -15,7 +15,7 @@ Quem levanta parede confere o que está reto com três coisas: prumo, nível e l
 
 A cena que decide tudo: o celular está encostado em um banco, a 2 ou 3 metros, sob luz de teto, e a pessoa está de lado, no meio da série. Ela olha de relance, se olhar. O treino é imagem da câmera em tela cheia com um único número enorme. As outras telas são lidas com o aparelho na mão e podem ter densidade normal.
 
-**O gesto próprio é a linha de prumo:** uma vertical real, desenhada a partir do sensor de gravidade, que aparece na calibração (alinhar o corpo) e no resumo (quanto o tronco saiu dela). É função antes de enfeite: a mesma referência corrige o celular apoiado torto.
+**O gesto próprio é a linha de prumo:** uma vertical real, desenhada a partir do sensor de gravidade, que aparece na calibração para a pessoa se alinhar (na flexão, vira linha de nível). É função antes de enfeite: a mesma referência corrige o celular apoiado torto.
 
 **Key Characteristics:**
 - Azul de giz como cor da marca; verde e vermelho pertencem só às articulações.
